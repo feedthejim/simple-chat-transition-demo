@@ -13,14 +13,22 @@ export default async function ChatPage({
   );
 }
 
+async function getChatData(chatId: string) {
+  return Promise.resolve(null);
+}
+
 async function ChatPageContent({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   // Add 3 second delay on the server to show loading state
-  await new Promise((resolve) => setTimeout(resolve, 3000));
+  // await new Promise((resolve) => setTimeout(resolve, 3000));
+  // instead of a delay, what if we transitioned immediately and were loading data here
+
+  const chatId = (await params).id;
+  const chatData = await getChatData(chatId);
 
   const { id } = await params;
-  return <ChatPageClient chatId={id} />;
+  return <ChatPageClient chatId={id} chatData={chatData} />;
 }
