@@ -68,7 +68,13 @@ export function ChatLoadingFallback() {
   );
 }
 
-export default function ChatPageClient({ chatId }: { chatId: string }) {
+export default function ChatPageClient({
+  chatId,
+  chatData,
+}: {
+  chatId: string;
+  chatData: any;
+}) {
   const { chats, setCurrentInput } = useChat();
 
   // Find the chat from context
